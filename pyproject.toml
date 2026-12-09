@@ -1,9 +1,11 @@
 # Tool configuration only. This repository is one composite Action plus four stdlib
 # scripts: there is no package to build and nothing here to install.
+# The malware-scan script is vendored unchanged from the organisation-wide
+# workflow; its style is reviewed once there rather than four times here.
 [tool.ruff]
 line-length = 100
 target-version = "py311"
-extend-exclude = ["*.md"]
+extend-exclude = ["*.md", ".github/scripts/malware_scan.py"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
