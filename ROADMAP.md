@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-09T22:40Z (ci: add the supply-chain malware scan gate)
+Last updated: 2026-12-17T11:08Z (test(lock_dev_requirements): pin REQUIREMENTS, LOCK, HEADER and pinned boundary behaviour for #206-#209)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -819,6 +819,26 @@ it is why this repository's value right now is the plumbing rather than the find
   a missing required field and a non-dict entry still return `None` (no previous state);
   `tests/test_state_validation.py` covers both raise paths, all None-returning paths, and second-
   entry validation. **Issue:** #58.
+- [x] **9.70** Pin `REQUIREMENTS` boundary behaviour at `scripts/lock_dev_requirements.py:30`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_requirements.py` pins the path contract
+  (`ROOT / "requirements-dev.txt"`, absolute, distinct from `LOCK`, inside `ROOT`), verifies
+  committed pin parsing, and exercises `main(["--check"])` against both an empty requirements
+  boundary and an unlocked pin without touching production code or network. **Issue:** #206.
+- [x] **9.71** Pin `LOCK` boundary behaviour at `scripts/lock_dev_requirements.py:31`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_lock.py` pins the path contract
+  (`ROOT / "requirements-dev.lock.txt"`, absolute, distinct from `REQUIREMENTS`, inside `ROOT`),
+  verifies the committed lock starts with `HEADER` and covers `REQUIREMENTS`, and exercises
+  `main(["--check"])` against both a missing lock boundary and a hashed lock. **Issue:** #207.
+- [x] **9.72** Pin `HEADER` boundary behaviour at `scripts/lock_dev_requirements.py:33`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_header.py` pins `HEADER` as a
+  comment-only, newline-terminated string that yields zero parsed pins, verifies it names the
+  lock contract, and exercises `render()` with zero resolved packages (boundary) and with
+  stubbed packages and hashes (non-boundary) without network access. **Issue:** #208.
+- [x] **9.73** Pin `pinned()` boundary behaviour at `scripts/lock_dev_requirements.py:46`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_pinned.py` covers empty files,
+  comments/blanks/non-exact specifiers, missing files (`FileNotFoundError`), case-insensitive
+  sorting preserving package name case, and stripping inline comments, whitespace and trailing
+  hash continuation backslashes. **Issue:** #209.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -884,7 +904,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 70 | 71 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 74 | 75 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -893,6 +913,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-17T11:08Z | Add focused stdlib boundary test suites for `REQUIREMENTS`, `LOCK`, `HEADER`, and `pinned()` in `scripts/lock_dev_requirements.py` (`tests/test_scripts_lock_dev_requirementspy_{requirements,lock,header,pinned}.py`, 17 new tests, 644 total locally) without modifying production code, escaping, or the hidden state comment. | 9.70, 9.71, 9.72, 9.73 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
