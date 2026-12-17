@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-09T22:40Z (ci: add the supply-chain malware scan gate)
+Last updated: 2026-12-17T11:08Z (test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -819,6 +819,29 @@ it is why this repository's value right now is the plumbing rather than the find
   a missing required field and a non-dict entry still return `None` (no previous state);
   `tests/test_state_validation.py` covers both raise paths, all None-returning paths, and second-
   entry validation. **Issue:** #58.
+- [x] **9.70** Pin `cell()` boundary behaviour in `scripts/render_report.py`. Done-when:
+  `tests/test_scripts_render_reportpy_cell.py` exercises boundary inputs (empty string, non-string
+  coercion, line breaks with surrounding indentation, markdown specials and pipes, bidi and
+  zero-width stripping, mentions, and combined hostile multiline input) plus representative plain
+  and non-Latin text; no production code changes, so escaping and the hidden state comment are
+  unchanged. **Issue:** #234.
+- [x] **9.71** Pin `render_sarif()` boundary behaviour in `scripts/render_report.py`. Done-when:
+  `tests/test_scripts_render_reportpy_render_sarif.py` exercises boundary inputs (empty accounts,
+  missing `tool_version`, empty message fallback to `rule_id`, duplicate rule deduplication,
+  exclusion of accepted findings, and `Refused` on invalid finding) plus a representative high and
+  warn report; no production code changes, so escaping and the hidden state comment are unchanged.
+  **Issue:** #251.
+- [x] **9.72** Pin `parse_args()` boundary behaviour in `scripts/render_report.py`. Done-when:
+  `tests/test_scripts_render_reportpy_parse_args.py` exercises boundary inputs (empty argv, each
+  required flag omitted, invalid `--fail-on` choice, non-integer numeric flags, zero and negative
+  integers, unknown flags) plus representative required-only defaults and full optional overrides;
+  no production code changes, so escaping and the hidden state comment are unchanged.
+  **Issue:** #252.
+- [x] **9.73** Pin `END` boundary behaviour in `scripts/roadmap_progress.py`. Done-when:
+  `tests/test_scripts_roadmap_progresspy_end.py` pins the exact `<!-- PROGRESS:END -->` sentinel
+  constant and exercises `replace_block()` and `main()` across empty blocks, EOF placement,
+  duplicate `END` markers, missing or malformed `END` refusal, and a full check/write roundtrip;
+  no production code changes. **Issue:** #255.
 ## 6. Gates
 
 - [x] **G1** CI green on `main`: `ci / python` passing on the merged commit, and
@@ -884,7 +907,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 70 | 71 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 74 | 75 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -893,6 +916,7 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-17T11:08Z | Add focused boundary and representative unit tests for `render_report.cell()` (`tests/test_scripts_render_reportpy_cell.py`, #234), `render_report.render_sarif()` (`tests/test_scripts_render_reportpy_render_sarif.py`, #251), `render_report.parse_args()` (`tests/test_scripts_render_reportpy_parse_args.py`, #252), and `roadmap_progress.END` (`tests/test_scripts_roadmap_progresspy_end.py`, #255). No production code changed; escaping and the hidden state comment are unchanged. | 9.70, 9.71, 9.72, 9.73 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
