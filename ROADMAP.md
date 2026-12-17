@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-17T11:08Z (test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END)
+Last updated: 2026-12-17T11:08Z (test(render_report): pin finding_rows, account_rows, _snapshot, and account_status boundary behaviour; test(lock_dev_requirements): pin locked, resolve, hashes_for, stale boundary behaviour; test: pin boundary behaviour for cell, render_sarif, parse_args, and roadmap_progress.END)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -819,25 +819,50 @@ it is why this repository's value right now is the plumbing rather than the find
   a missing required field and a non-dict entry still return `None` (no previous state);
   `tests/test_state_validation.py` covers both raise paths, all None-returning paths, and second-
   entry validation. **Issue:** #58.
-- [x] **9.70** Pin `cell()` boundary behaviour in `scripts/render_report.py`. Done-when:
+- [x] **9.70** Pin `locked` boundary behaviour in `scripts/lock_dev_requirements.py:60`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_locked.py` exercises `locked()` with
+  boundary inputs (missing file, empty file, comments/blank/`--hash` lines only, case and
+  underscore normalization with line continuations and inline comments) and a representative
+  multi-package lock file, using stdlib only and no network. **Issue:** #210.
+- [x] **9.71** Pin `resolve` boundary behaviour in `scripts/lock_dev_requirements.py:73`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_resolve.py` exercises `resolve()` with
+  boundary inputs (empty install list, non-zero pip exit raising `SystemExit` with path and
+  stderr, case-insensitive sorting preserving original casing) and a representative pip dry-run
+  JSON report while mocking `subprocess.run` (stdlib only, no network). **Issue:** #211.
+- [x] **9.72** Pin `hashes_for` boundary behaviour in `scripts/lock_dev_requirements.py:104`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_hashes_for.py` exercises `hashes_for()`
+  with boundary inputs (empty `urls` raising `SystemExit`, single published file, duplicate
+  sha256 digests deduplicated and sorted) and a representative multi-file PyPI JSON payload
+  verifying URL and timeout while mocking `urllib.request.urlopen` (stdlib only, no network).
+  **Issue:** #212.
+- [x] **9.73** Pin `stale` boundary behaviour in `scripts/lock_dev_requirements.py:114`.
+  Done-when: `tests/test_scripts_lock_dev_requirementspy_stale.py` exercises `stale()` with
+  boundary inputs (empty requirements with missing or empty lock, fewer hashes than locked pins,
+  multiple missing pins sorted and short-circuiting the hash check) and representative current
+  and drifted lock files, using stdlib only and no network. **Issue:** #213.
+- [x] **9.74** Pin the boundary behaviour of `finding_rows` in `scripts/render_report.py`. Done-when: `tests/test_scripts_render_reportpy_finding_rows.py` covers the empty-list sentinel `"None.\n"`, single-row formatting with 12-char fingerprint truncation, multi-finding severity/rule/account/fingerprint sorting, empty message preservation, and hostile markdown/pipe/mention escaping without changing production escaping or the hidden state comment. **Issue:** #244.
+- [x] **9.75** Pin the boundary behaviour of `account_rows` in `scripts/render_report.py`. Done-when: `tests/test_scripts_render_reportpy_account_rows.py` covers the empty-accounts sentinel, representative read-account rendering (sorted true-only flags, thresholds, signer/balance counts, home domain), missing optional field defaults, unread account `(not read)` placeholders, sorting by snapshot id, hostile string escaping across 8 cells, and `Refused` on non-integer scalars without changing production escaping or the hidden state comment. **Issue:** #245.
+- [x] **9.76** Pin the boundary behaviour of `_snapshot` in `scripts/render_report.py`. Done-when: `tests/test_scripts_render_reportpy__snapshot.py` covers missing `"snapshot"` key, `None` and non-dict snapshot values returning `{}`, empty dict identity, and representative snapshot dict return without changing production escaping or the hidden state comment. **Issue:** #246.
+- [x] **9.77** Pin the boundary behaviour of `account_status` in `scripts/render_report.py`. Done-when: `tests/test_scripts_render_reportpy_account_status.py` covers empty dict returning `"read"`, `missing=True` returning `"not found on this endpoint"`, truthy non-True `missing` values ignored, non-empty string `skipped` returning `"not read: <reason>"`, empty/non-string `skipped` ignored, and `missing` taking precedence over `skipped` without changing production escaping or the hidden state comment. **Issue:** #247.
+- [x] **9.78** Pin `cell()` boundary behaviour in `scripts/render_report.py`. Done-when:
   `tests/test_scripts_render_reportpy_cell.py` exercises boundary inputs (empty string, non-string
   coercion, line breaks with surrounding indentation, markdown specials and pipes, bidi and
   zero-width stripping, mentions, and combined hostile multiline input) plus representative plain
   and non-Latin text; no production code changes, so escaping and the hidden state comment are
   unchanged. **Issue:** #234.
-- [x] **9.71** Pin `render_sarif()` boundary behaviour in `scripts/render_report.py`. Done-when:
+- [x] **9.79** Pin `render_sarif()` boundary behaviour in `scripts/render_report.py`. Done-when:
   `tests/test_scripts_render_reportpy_render_sarif.py` exercises boundary inputs (empty accounts,
   missing `tool_version`, empty message fallback to `rule_id`, duplicate rule deduplication,
   exclusion of accepted findings, and `Refused` on invalid finding) plus a representative high and
   warn report; no production code changes, so escaping and the hidden state comment are unchanged.
   **Issue:** #251.
-- [x] **9.72** Pin `parse_args()` boundary behaviour in `scripts/render_report.py`. Done-when:
+- [x] **9.80** Pin `parse_args()` boundary behaviour in `scripts/render_report.py`. Done-when:
   `tests/test_scripts_render_reportpy_parse_args.py` exercises boundary inputs (empty argv, each
   required flag omitted, invalid `--fail-on` choice, non-integer numeric flags, zero and negative
   integers, unknown flags) plus representative required-only defaults and full optional overrides;
   no production code changes, so escaping and the hidden state comment are unchanged.
   **Issue:** #252.
-- [x] **9.73** Pin `END` boundary behaviour in `scripts/roadmap_progress.py`. Done-when:
+- [x] **9.81** Pin `END` boundary behaviour in `scripts/roadmap_progress.py`. Done-when:
   `tests/test_scripts_roadmap_progresspy_end.py` pins the exact `<!-- PROGRESS:END -->` sentinel
   constant and exercises `replace_block()` and `main()` across empty blocks, EOF placement,
   duplicate `END` markers, missing or malformed `END` refusal, and a full check/write roundtrip;
@@ -907,7 +932,7 @@ it is why this repository's value right now is the plumbing rather than the find
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 74 | 75 | 99% |
+| 9 (backlog) | Backlog, not scheduled | 82 | 83 | 99% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -916,7 +941,9 @@ it is why this repository's value right now is the plumbing rather than the find
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-17T11:08Z | Add focused boundary and representative unit tests for `render_report.cell()` (`tests/test_scripts_render_reportpy_cell.py`, #234), `render_report.render_sarif()` (`tests/test_scripts_render_reportpy_render_sarif.py`, #251), `render_report.parse_args()` (`tests/test_scripts_render_reportpy_parse_args.py`, #252), and `roadmap_progress.END` (`tests/test_scripts_roadmap_progresspy_end.py`, #255). No production code changed; escaping and the hidden state comment are unchanged. | 9.70, 9.71, 9.72, 9.73 |
+| 2026-12-17T11:08Z | Tasks 9.70 to 9.73 close locally: added focused boundary and representative unit tests for `locked`, `resolve`, `hashes_for`, and `stale` in `scripts/lock_dev_requirements.py` across four new stdlib-only test modules (`tests/test_scripts_lock_dev_requirementspy_locked.py`, `tests/test_scripts_lock_dev_requirementspy_resolve.py`, `tests/test_scripts_lock_dev_requirementspy_hashes_for.py`, `tests/test_scripts_lock_dev_requirementspy_stale.py`), adding 19 test cases without touching production code, escaping, or the hidden state comment. | 9.70, 9.71, 9.72, 9.73 |
+| 2026-12-17T11:08Z | Add focused boundary and contract unit tests for `finding_rows` (#244), `account_rows` (#245), `_snapshot` (#246), and `account_status` (#247) in `scripts/render_report.py` without modifying production code, escaping, or the hidden state comment; regenerate `ROADMAP.md` progress table and synchronize README test count metrics. | 9.74, 9.75, 9.76, 9.77 |
+| 2026-12-17T11:08Z | Add focused boundary and representative unit tests for `render_report.cell()` (`tests/test_scripts_render_reportpy_cell.py`, #234), `render_report.render_sarif()` (`tests/test_scripts_render_reportpy_render_sarif.py`, #251), `render_report.parse_args()` (`tests/test_scripts_render_reportpy_parse_args.py`, #252), and `roadmap_progress.END` (`tests/test_scripts_roadmap_progresspy_end.py`, #255). No production code changed; escaping and the hidden state comment are unchanged. | 9.78, 9.79, 9.80, 9.81 |
 | 2026-11-28T12:55Z | Replace unverified Run 1 (`132891045102` / ledger `65434172`) in `docs/MAINNET_RUN.md` and align 3.3/3.8 notes with a verified live `stellar-gauge check` mainnet run at ledger `65716863` (commit `3a2aad12088d61541c53fb33bcba4b40fa440b93`, `2026-11-28T12:53:16Z`, exit 0, 1 info finding) and explicitly document that `watch.yml` runs on testnet under D-03. | 3.3, 3.8 |
 | 2026-11-25 | Task 3.8 closes: record Tuesday 2026-11-10 scheduled run proof (Run 42826185995, Job 129863979977), verify fallback leave-alone path with no inputs context; earlier 65434172 note in `docs/MAINNET_RUN.md` superseded on 2026-11-28. | 3.8 |
 | 2026-11-25 | Merged dependabot PR #178: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned tool and action versions move together. | none ticked |
