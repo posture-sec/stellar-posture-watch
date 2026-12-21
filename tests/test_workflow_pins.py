@@ -51,9 +51,7 @@ def split_value(value: str) -> tuple[str, str, str]:
     return target, separator, comment
 
 
-def scan_text(
-    text: str, path: str
-) -> tuple[list[Reference], list[Reference], list[str]]:
+def scan_text(text: str, path: str) -> tuple[list[Reference], list[Reference], list[str]]:
     references: list[Reference] = []
     exemptions: list[Reference] = []
     problems: list[str] = []
@@ -66,15 +64,10 @@ def scan_text(
             continue
         name, at, sha = target.partition("@")
         if not at or not name or not FULL_SHA.fullmatch(sha):
-            problems.append(
-                f"{path}:{line_number}: {target} must be pinned by a full 40-character "
-                "commit sha"
-            )
+            problems.append(f"{path}:{line_number}: {target} must be pinned by a full 40-character commit sha")
             continue
         if not separator or not comment.strip():
-            problems.append(
-                f"{path}:{line_number}: {target} is pinned without a # release comment"
-            )
+            problems.append(f"{path}:{line_number}: {target} is pinned without a # release comment")
     return references, exemptions, problems
 
 
@@ -129,12 +122,7 @@ class TestWorkflowPins(unittest.TestCase):
         )
 
     def test_local_docker_and_placeholder_forms_are_exempt(self) -> None:
-        text = (
-            "steps:\n"
-            "  - uses: ./\n"
-            "  - uses: docker://alpine:3.20\n"
-            f"  - uses: {PLACEHOLDER}\n"
-        )
+        text = f"steps:\n  - uses: ./\n  - uses: docker://alpine:3.20\n  - uses: {PLACEHOLDER}\n"
         references, exemptions, problems = scan_text(text, "fixture.yml")
         self.assertEqual(problems, [])
         self.assertEqual(len(references), 3)

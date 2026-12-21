@@ -94,18 +94,14 @@ def concurrency_problems(text: str) -> list[str]:
         if (match := re.match(r"^\s+title:\s*(\S.*)$", line))
     ]
     if title_values != [TITLE_EXPR]:
-        problems.append(
-            f"the action title: must use {TITLE_EXPR!r}, got {title_values!r}"
-        )
+        problems.append(f"the action title: must use {TITLE_EXPR!r}, got {title_values!r}")
     env_titles = [
         match.group(1).strip()
         for line in lines
         if (match := re.match(r"^\s+TITLE:\s*(\S.*)$", line))
     ]
     if env_titles != [TITLE_EXPR]:
-        problems.append(
-            f"the write job TITLE env must use {TITLE_EXPR!r}, got {env_titles!r}"
-        )
+        problems.append(f"the write job TITLE env must use {TITLE_EXPR!r}, got {env_titles!r}")
     return problems
 
 
@@ -128,9 +124,7 @@ class TestWatchConcurrencyGroup(unittest.TestCase):
 
     def test_mutations_that_diverge_are_rejected(self) -> None:
         mutations = {
-            "missing title input": self.text.replace(
-                "      title:\n        type: string\n", ""
-            ),
+            "missing title input": self.text.replace("      title:\n        type: string\n", ""),
             "wrong default": self.text.replace(
                 "        default: Account posture watch\n",
                 "        default: Other posture watch\n",
