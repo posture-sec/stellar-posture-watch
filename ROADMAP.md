@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-19T20:00Z (merge upstream #285-#288; renumber #134-#137 guards to 9.140-9.143)
+Last updated: 2026-12-21T15:20Z (close the workflow pin, watch concurrency, action output and sync state guards for issues #104, #106, #108 and #110)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1132,6 +1132,31 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   URLs and `mailto:`, resolves relative files and GitHub-style heading fragments, reports
   source file, line and target, and proves it fails on a temporary copy with one heading
   renamed. **Issue:** #137.
+- [x] **9.144** Pin-check every third-party `uses:` outside `action.yml`. Done-when:
+  `tests/test_workflow_pins.py` walks every `*.yml` under `.github/workflows` plus
+  `example/workflow.yml`, records each reference with its path and line, exempts `./`,
+  `docker://` and the example placeholder as an asserted list, refuses a short sha or a
+  pinned action without a `# release comment` with `path:line`, and proves both mutations.
+  No workflow pin changed. **Issue:** #110.
+- [x] **9.145** Key the watch concurrency group by tracking title. Done-when:
+  `.github/workflows/watch.yml` declares a `workflow_dispatch` `title` input defaulting to
+  `Account posture watch`, uses `${{ inputs.title || 'Account posture watch' }}` in both
+  `concurrency.group` (after the `account-posture-watch-` prefix) and `title:`, keeps
+  `cancel-in-progress: false`, and `tests/test_watch_concurrency_group.py` proves the group
+  ends with the title token and the action and write bindings cannot diverge. **Issue:** #104.
+- [x] **9.146** Pin the action's output names and step bindings. Done-when:
+  `tests/test_action_outputs_contract.py` reads `action.yml` as lines, pins the four core
+  outputs `exit-code` (step `gauge`), `changed` (step `write`), `issue-number` (step `write`)
+  and `report-path` (step `gauge`), also holds the shipped `sarif-path` output (step
+  `render`) so the declared set stays exact, names the output and expected step on failure,
+  and proves a rename, removal and a `changed` repointed from `write` to `gauge` fail.
+  Descriptions are not validated and no product file changed. **Issue:** #106.
+- [x] **9.147** Pin the sync state marker prefix and body limit. Done-when:
+  `tests/test_sync_state_contract.py` pins `BODY_LIMIT == 65_536` and
+  `MARKER_PREFIX == "<!-- posture-watch:state v1 "` as migration boundaries, covers
+  `fit_body` at exactly the limit (returned unchanged with zero), one character over with a
+  findings table (at or under the limit, positive count and truncation row), and over the
+  limit without the findings header (negative count). No product change. **Issue:** #108.
 
 - [x] **9.128** Put the ROADMAP changelog back in date order and keep it there. Done-when: section 8 rows are non-increasing by date with existing intra-date order left alone, the stray blank line inside the changelog table is gone, and `tests/test_roadmap_changelog_order.py` extracts only section 8, collects every `| YYYY-MM-DD |` row across blank lines, and names both row dates when order breaks. **Issue:** #142.
 - [x] **9.129** Hold the mypy target list to the scripts tree. Done-when: `scripts/sync_readme.py` and `scripts/lock_dev_requirements.py` appear in the explicit `pyproject.toml` mypy files list, `mypy` succeeds on the expanded list, and `tests/test_mypy_targets.py` fails when a script is added to the tree and not the list and when a listed file is deleted. **Issue:** #143.
@@ -1219,7 +1244,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 142 | 142 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 146 | 146 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1228,6 +1253,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-21T15:20Z | Close the four contract guards: `tests/test_workflow_pins.py` walks every workflow and the example for full-sha pins with release comments, `watch.yml` keys its concurrency group and title bindings by a new `title` dispatch input with the default fallback, `tests/test_action_outputs_contract.py` pins the four core outputs and their steps plus the shipped `sarif-path`, and `tests/test_sync_state_contract.py` pins `BODY_LIMIT`, `MARKER_PREFIX` and all three `fit_body` returns. Regenerate progress, README metrics and the test badge. | 9.144, 9.145, 9.146, 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
 | 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
