@@ -64,7 +64,9 @@ def scan_text(text: str, path: str) -> tuple[list[Reference], list[Reference], l
             continue
         name, at, sha = target.partition("@")
         if not at or not name or not FULL_SHA.fullmatch(sha):
-            problems.append(f"{path}:{line_number}: {target} must be pinned by a full 40-character commit sha")
+            problems.append(
+                f"{path}:{line_number}: {target} must be pinned by a full 40-character commit sha"
+            )
             continue
         if not separator or not comment.strip():
             problems.append(f"{path}:{line_number}: {target} is pinned without a # release comment")
