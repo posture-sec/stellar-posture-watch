@@ -105,7 +105,9 @@ class TestActionOutputsContract(unittest.TestCase):
         mutated = self.text.replace("  changed:\n", "  changed-output:\n", 1)
         self.assertNotEqual(mutated, self.text)
         problems = output_problems(mutated)
-        self.assertTrue(any("'changed'" in problem and "'write'" in problem for problem in problems))
+        self.assertTrue(
+            any("'changed'" in problem and "'write'" in problem for problem in problems)
+        )
         self.assertTrue(any("'changed-output'" in problem for problem in problems))
 
     def test_removing_changed_fails_and_names_the_expected_step(self) -> None:
