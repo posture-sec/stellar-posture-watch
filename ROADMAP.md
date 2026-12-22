@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-22T03:53Z (pin check_action RUN_BLOCK, RUN_INLINE, SHELL_KEY and USING_KEY boundaries for issues #191-#194)
+Last updated: 2026-12-22T12:00Z (pin check_action INPUT_REF, STEP_ID, STEP_START and RUN_ANY boundaries for issues #187-#190)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1133,25 +1133,56 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   source file, line and target, and proves it fails on a temporary copy with one heading
   renamed. **Issue:** #137.
 
-- [x] **9.144** Pin `RUN_BLOCK` boundary behaviour in `scripts/check_action.py:30`. Done-when:
+- [x] **9.144** Pin `INPUT_REF` boundary behaviour in `scripts/check_action.py:24`. Done-when:
+  `tests/test_scripts_check_actionpy_input_ref.py` pins the smallest dotted reference, the
+  optional whitespace inside the expression and inside the brackets, both quote styles, the
+  captured name character class, the two-group `findall` contract `input_refs` reads,
+  rejection of a missing or non-conforming name, of an unquoted bracket, of a space between the
+  context and the selector and of other contexts, anchoring and the `search` behaviour the
+  production reader depends on, plus every input reference in the shipped `action.yml`.
+  Production code, renderer escaping and the hidden state comment are unchanged. **Issue:** #187.
+- [x] **9.145** Pin `STEP_ID` boundary behaviour in `scripts/check_action.py:27`. Done-when:
+  `tests/test_scripts_check_actionpy_step_id.py` pins the captured id, the exact six-character
+  indent boundary on both sides, the whitespace character class, optional whitespace after the
+  colon, trailing whitespace, the name character class, the whitespace-runs-to-newline edge,
+  rejection of an empty, mixed-case or commented id and of lookalike keys, anchoring, flags and
+  the trailing whitespace run that `\s*$` absorbs up to a full match, plus the shipped
+  `action.yml` step ids. Production code, renderer escaping and the hidden state comment are
+  unchanged. **Issue:** #188.
+- [x] **9.146** Pin `STEP_START` boundary behaviour in `scripts/check_action.py:28`. Done-when:
+  `tests/test_scripts_check_actionpy_step_start.py` pins both step openers, the exact
+  four-character indent boundary on both sides, the whitespace character class, text after the
+  colon, rejection of other list-item keys, longer lookalike keys, a space before the colon and
+  casing, the anchoring that makes `search` unable to start a step on a later line, and every
+  `- name:` / `- uses:` line in the shipped `action.yml` plus the six-space keys that must not
+  start a step. Production code, renderer escaping and the hidden state comment are unchanged.
+  **Issue:** #189.
+- [x] **9.147** Pin `RUN_ANY` boundary behaviour in `scripts/check_action.py:29`. Done-when:
+  `tests/test_scripts_check_actionpy_run_any.py` pins the one-whitespace minimum, the required
+  indent, every whitespace kind and depth, all three `run:` forms the `shell:` gate must see,
+  the empty capture group, rejection of a column-zero key, lookalike keys, casing, comments and
+  a dash prefix, anchoring and the `match`/`fullmatch` difference, plus the shipped
+  `action.yml` run lines. Production code, renderer escaping and the hidden state comment are
+  unchanged. **Issue:** #190.
+- [x] **9.148** Pin `RUN_BLOCK` boundary behaviour in `scripts/check_action.py:30`. Done-when:
   `tests/test_scripts_check_actionpy_run_block.py` pins the captured indentation, leading
   whitespace, whitespace after the colon, chomping and indent indicators and suffix tolerance,
   rejection of unindented, folded, inline and lookalike keys, anchoring and the
   `match`/`fullmatch` difference. Production code, escaping and the hidden state comment are
   unchanged. **Issue:** #191.
-- [x] **9.145** Pin `RUN_INLINE` boundary behaviour in `scripts/check_action.py:31`. Done-when:
+- [x] **9.149** Pin `RUN_INLINE` boundary behaviour in `scripts/check_action.py:31`. Done-when:
   `tests/test_scripts_check_actionpy_run_inline.py` pins the captured command, leading
   indentation, whitespace handling after the colon, punctuation and expression values,
   block-marker overlap, rejection of blank, unindented, multiline and lookalike keys,
   anchoring and the trailing-newline difference between `match` and `fullmatch`. Production
   code, escaping and the hidden state comment are unchanged. **Issue:** #192.
-- [x] **9.146** Pin `SHELL_KEY` boundary behaviour in `scripts/check_action.py:32`. Done-when:
+- [x] **9.150** Pin `SHELL_KEY` boundary behaviour in `scripts/check_action.py:32`. Done-when:
   `tests/test_scripts_check_actionpy_shell_key.py` pins the required leading indentation,
   optional or repeated whitespace after the colon, single-character value detection, rejection
   of unindented, blank and lookalike keys, anchoring, flags and the `match`/`fullmatch`
   difference. Production code, escaping and the hidden state comment are unchanged.
   **Issue:** #193.
-- [x] **9.147** Pin `USING_KEY` boundary behaviour in `scripts/check_action.py:33`. Done-when:
+- [x] **9.151** Pin `USING_KEY` boundary behaviour in `scripts/check_action.py:33`. Done-when:
   `tests/test_scripts_check_actionpy_using_key.py` pins the captured value token, leading
   indentation, whitespace handling after the colon, multi-token and suffix behaviour,
   rejection of blank, unindented and lookalike keys, anchoring, flags and the trailing-newline
@@ -1244,7 +1275,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 | 1 | The action | 11 | 11 | 100% |
 | 2 | Public shape | 12 | 13 | 92% |
 | 3 | Real use | 8 | 8 | 100% |
-| 9 (backlog) | Backlog, not scheduled | 146 | 146 | 100% |
+| 9 (backlog) | Backlog, not scheduled | 150 | 150 | 100% |
 | **All phases** | **Readiness total** | **38** | **39** | **97%** |
 | Gates | G1 to G5 | 4 | 5 | 80% |
 <!-- PROGRESS:END -->
@@ -1253,7 +1284,8 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-22T03:53Z | Pin `RUN_BLOCK`, `RUN_INLINE`, `SHELL_KEY` and `USING_KEY` boundary behaviour in `scripts/check_action.py` with four focused stdlib-only test modules (#191-#194). Production code, renderer escaping and the hidden state comment are unchanged; regenerate the progress table and README metrics for 1185 tests. | 9.144, 9.145, 9.146, 9.147 |
+| 2026-12-22T12:00Z | Pin `RUN_BLOCK`, `RUN_INLINE`, `SHELL_KEY` and `USING_KEY` boundary behaviour in `scripts/check_action.py` with four focused stdlib-only test modules (#191-#194). Production code, renderer escaping and the hidden state comment are unchanged; regenerate the progress table and README metrics for 1185 tests. | 9.148, 9.149, 9.150, 9.151 |
+| 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1187 tests. | 9.144, 9.145, 9.146, 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
 | 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |
