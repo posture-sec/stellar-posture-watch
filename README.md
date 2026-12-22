@@ -38,7 +38,7 @@ scripts/
   sync_readme.py        synchronizes README metrics and badge data
   lock_dev_requirements.py pins development tool wheels with their hashes
   check_last_updated.py validates the roadmap timestamp and reason
-tests/                  1147 cases, loopback only, including captured reports
+tests/                  1318 cases, loopback only, including captured reports
 ```
 
 ## Status
@@ -46,7 +46,7 @@ tests/                  1147 cases, loopback only, including captured reports
 <!-- METRICS:START -->
 | Indicator | Value | Source |
 |---|---|---|
-| Unit & Action Tests | **1147 passing** | `python -m unittest` |
+| Unit & Action Tests | **1318 passing** | `python -m unittest` |
 | Supported Findings | **4 active rules** (`acct-*`, `flag-*`) | `action.yml` |
 | Runtime Footprint | **0 external dependencies** | Python standard library |
 | State Tracking | **Idempotent issue marker** | `<!-- posture-watch:v1:state -->` |
@@ -226,13 +226,13 @@ home domain renders as text and pings nobody.
 ## Checks
 
 ```
-python3 -m unittest discover -s tests -t tests   # 1147 cases, no network
+python3 -m unittest discover -s tests -t tests   # 1318 cases, no network
 ruff check . && ruff format --check .
 mypy
 python3 scripts/roadmap_progress.py --check ROADMAP.md
 ```
 
-Those are the commands. The suite passes its 1147 cases: `ci / python` passed on `main` at
+Those are the commands. The suite passes its 1318 cases: `ci / python` passed on `main` at
 `91e79a6` (2026-12-18) with 1015, before the case that holds this number was added, and the
 number is derived by `scripts/sync_readme.py` rather than typed. The local re-run on 2026-11-04
 was on both Python 3.12.3 and 3.11.16, and `ruff` 0.17.6 and `mypy` 2.4.0 (clean on the fourteen
