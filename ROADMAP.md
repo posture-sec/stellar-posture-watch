@@ -1137,16 +1137,16 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
   `tests/test_scripts_check_actionpy_input_ref.py` pins the smallest dotted reference, the
   optional whitespace inside the expression and inside the brackets, both quote styles, the
   captured name character class, the two-group `findall` contract `input_refs` reads,
-  rejection of a missing or non-conforming name, of an unquoted bracket and of other contexts,
-  anchoring and the `search` behaviour the production reader depends on, plus every input
-  reference in the shipped `action.yml`. Production code, renderer escaping and the hidden
-  state comment are unchanged. **Issue:** #187.
+  rejection of a missing or non-conforming name, of an unquoted bracket, of a space between the
+  context and the selector and of other contexts, anchoring and the `search` behaviour the
+  production reader depends on, plus every input reference in the shipped `action.yml`.
+  Production code, renderer escaping and the hidden state comment are unchanged. **Issue:** #187.
 - [x] **9.145** Pin `STEP_ID` boundary behaviour in `scripts/check_action.py:27`. Done-when:
   `tests/test_scripts_check_actionpy_step_id.py` pins the captured id, the exact six-character
   indent boundary on both sides, the whitespace character class, optional whitespace after the
   colon, trailing whitespace, the name character class, the whitespace-runs-to-newline edge,
   rejection of an empty, mixed-case or commented id and of lookalike keys, anchoring, flags and
-  the `$` trailing-newline difference between `match` and `fullmatch`, plus the shipped
+  the trailing whitespace run that `\s*$` absorbs up to a full match, plus the shipped
   `action.yml` step ids. Production code, renderer escaping and the hidden state comment are
   unchanged. **Issue:** #188.
 - [x] **9.146** Pin `STEP_START` boundary behaviour in `scripts/check_action.py:28`. Done-when:
@@ -1260,7 +1260,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
-| 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1186 tests. | 9.144, 9.145, 9.146, 9.147 |
+| 2026-12-22T05:00Z | Add focused boundary tests for the four remaining `check_action` detection patterns: `INPUT_REF` (#187), `STEP_ID` (#188), `STEP_START` (#189) and `RUN_ANY` (#190). Each module calls the pattern with strings only, never the network, and pins the boundary on both sides plus a representative non-boundary input so a loosened or tightened pattern fails here before a consumer sees it. No production code, renderer escaping or hidden state comment change; regenerate the progress table and README metrics for 1187 tests. | 9.144, 9.145, 9.146, 9.147 |
 | 2026-12-19T20:00Z | Merge upstream #285-#288 (exit code table, site input interface, README case count guard, CONTRIBUTING checks list) with the four integrity guards for #134-#137. Renumber those four rows to 9.140-9.143, complete upstream rows 9.136-9.139 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1129 tests. | 9.136, 9.137, 9.138, 9.139, 9.140, 9.141, 9.142, 9.143 |
 | 2026-12-19T19:00Z | Merge upstream #280-#284 (changelog order, mypy targets, tool version claims, gate labels, SHA_PIN tests, README marker guard, site builder pins, Wave packet claims) with the four integrity guards for #134-#137. Renumber those four rows to 9.136-9.139, complete upstream rows 9.132-9.135 with Done-when text and **Issue:** markers, regenerate progress, and update README metrics and badge data to 1118 tests. | 9.132, 9.133, 9.134, 9.135, 9.136, 9.137, 9.138, 9.139 |
 | 2026-12-19T17:31Z | Merge upstream #203 tests and retain its task 9.122. Move the formerly duplicated boolean-input task to 9.123 and this PR tasks to 9.124–9.127, then regenerate progress and README metrics. | 9.123, 9.124, 9.125, 9.126, 9.127 |

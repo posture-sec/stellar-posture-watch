@@ -59,7 +59,9 @@ class TestInputRefAccepts(unittest.TestCase):
                 self.assertIsNone(found.group(1))
 
     def test_whitespace_between_the_brackets_and_the_quotes_is_optional(self) -> None:
-        accepted = ["${{ inputs[ 'a' ] }}", "${{ inputs ['a'] }}", "${{ inputs[\t'a'\t] }}"]
+        # `inputs[` is one token: there is no room for whitespace between the context and the
+        # selector, only inside the brackets. The refused spelling is pinned in the rejects.
+        accepted = ["${{ inputs[ 'a' ] }}", "${{ inputs[\t'a'\t] }}"]
         for value in accepted:
             with self.subTest(repr(value)):
                 found = check_action.INPUT_REF.fullmatch(value)
@@ -138,7 +140,12 @@ class TestInputRefRejects(unittest.TestCase):
     def test_an_unquoted_bracket_reference_is_rejected(self) -> None:
         # The runner accepts it; this pattern does not, and `check()` reports the input as never
         # bound. Pinning that keeps the refusal visible instead of silent.
-        for value in ("${{ inputs[a] }}", "${{ inputs['a'] }}"):
+        rejected = [
+            "${{ inputs[a] }}",
+            "${{ inputs[a b] }}",
+            "${{ inputs[] }}",
+        ]
+        for value in rejected:
             with self.subTest(value):
                 self.assertIsNone(check_action.INPUT_REF.fullmatch(value))
 
@@ -156,6 +163,13 @@ class TestInputRefRejects(unittest.TestCase):
         for value in rejected:
             with self.subTest(value):
                 self.assertIsNone(check_action.INPUT_REF.match(value))
+
+    def test_a_space_before_the_selector_is_rejected(self) -> None:
+        # The dotted form tolerates whitespace around the dot (`inputs . a` is refused too, but
+        # `inputs.a` and `inputs['a']` are the only selectors the pattern reads after the name).
+        for value in ("${{ inputs ['a'] }}", "${{ inputs ['a'] }}", "${{ inputs . a }}"):
+            with self.subTest(repr(value)):
+                self.assertIsNone(check_action.INPUT_REF.fullmatch(value))
 
     def test_the_pattern_is_case_sensitive_and_not_multiline(self) -> None:
         self.assertEqual(check_action.INPUT_REF.flags & re.IGNORECASE, 0)

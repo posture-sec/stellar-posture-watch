@@ -135,15 +135,17 @@ class TestStepIdAnchoring(unittest.TestCase):
         self.assertIsNone(check_action.STEP_ID.match("x      id: build"))
         self.assertIsNone(check_action.STEP_ID.search("x      id: build"))
 
-    def test_dollar_lets_match_accept_one_trailing_newline_and_fullmatch_does_not(self) -> None:
-        # `$` matches just before a final newline, so match() accepts this string while
-        # fullmatch() refuses it. Callers use match() on one line at a time, and this pins the
-        # difference so that a change to \Z, or to the caller, is a decision.
-        value = "      id: build\n"
-        self.assertIsNotNone(check_action.STEP_ID.match(value))
-        self.assertIsNotNone(check_action.STEP_ID.search(value))
-        self.assertIsNone(check_action.STEP_ID.fullmatch(value))
+    def test_trailing_whitespace_runs_are_absorbed_but_trailing_text_is_not(self) -> None:
+        # `\s*$` absorbs any run of trailing whitespace, newlines included, so a value with one
+        # or several trailing newlines is a full match. What it refuses is any trailing text,
+        # because `$` then has no position left to match. Callers use match() on one line at a
+        # time, and this pins both sides so a change to the trailing class is a decision.
+        for value in ("      id: build\n", "      id: build\n\n\n"):
+            with self.subTest(repr(value)):
+                self.assertIsNotNone(check_action.STEP_ID.fullmatch(value))
+                self.assertIsNotNone(check_action.STEP_ID.match(value))
         self.assertIsNone(check_action.STEP_ID.match("      id: build\nnext: x"))
+        self.assertIsNone(check_action.STEP_ID.fullmatch("      id: build\nnext: x"))
 
 
 if __name__ == "__main__":
