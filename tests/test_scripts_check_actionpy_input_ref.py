@@ -109,7 +109,7 @@ class TestInputRefAccepts(unittest.TestCase):
     def test_search_finds_a_reference_after_a_prefix(self) -> None:
         # `match` is anchored at the start of the string, `search` is not, and the production
         # reader calls `findall`: a reference after `title:` has to be found too.
-        line = '        title: ${{ inputs.title }}'
+        line = "        title: ${{ inputs.title }}"
         self.assertIsNone(check_action.INPUT_REF.match(line))
         self.assertIsNotNone(check_action.INPUT_REF.search(line))
 
@@ -167,7 +167,7 @@ class TestInputRefRejects(unittest.TestCase):
     def test_a_space_before_the_selector_is_rejected(self) -> None:
         # The dotted form tolerates whitespace around the dot (`inputs . a` is refused too, but
         # `inputs.a` and `inputs['a']` are the only selectors the pattern reads after the name).
-        for value in ("${{ inputs ['a'] }}", "${{ inputs ['a'] }}", "${{ inputs . a }}"):
+        for value in ("${{ inputs ['a'] }}", "${{ inputs\t['a'] }}", "${{ inputs . a }}"):
             with self.subTest(repr(value)):
                 self.assertIsNone(check_action.INPUT_REF.fullmatch(value))
 
