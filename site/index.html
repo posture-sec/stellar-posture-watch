@@ -311,9 +311,15 @@
               <td>Full 40-character commit SHA of the Gauge checkout to compile.</td>
             </tr>
             <tr>
+              <td class="spec-name"><code>gauge-repo</code></td>
+              <td><span class="spec-badge opt">Optional</span></td>
+              <td><code>posture-sec/guage</code></td>
+              <td><code>owner/name</code> of the Gauge repository to build.</td>
+            </tr>
+            <tr>
               <td class="spec-name"><code>config</code></td>
               <td><span class="spec-badge opt">Optional</span></td>
-              <td><code>gauge.toml</code></td>
+              <td><code>.posture/gauge.toml</code></td>
               <td>Path to the Gauge policy file relative to caller workspace.</td>
             </tr>
             <tr>
@@ -335,10 +341,34 @@
               <td>Label assigned to the maintained tracking issue.</td>
             </tr>
             <tr>
+              <td class="spec-name"><code>title</code></td>
+              <td><span class="spec-badge opt">Optional</span></td>
+              <td><code>Account posture watch</code></td>
+              <td>Title of the tracking issue.</td>
+            </tr>
+            <tr>
+              <td class="spec-name"><code>update-on-no-change</code></td>
+              <td><span class="spec-badge opt">Optional</span></td>
+              <td><code>false</code></td>
+              <td>Rewrite the issue body even when the finding list is identical to the previous run. No comment is posted.</td>
+            </tr>
+            <tr>
               <td class="spec-name"><code>dry-run</code></td>
               <td><span class="spec-badge opt">Optional</span></td>
               <td><code>false</code></td>
               <td>Test policy evaluation without writing or modifying tracking issues.</td>
+            </tr>
+            <tr>
+              <td class="spec-name"><code>output-format</code></td>
+              <td><span class="spec-badge opt">Optional</span></td>
+              <td><code>markdown</code></td>
+              <td><code>markdown</code> updates the tracking issue body; <code>sarif</code> writes a SARIF 2.1.0 file for the GitHub security tab.</td>
+            </tr>
+            <tr>
+              <td class="spec-name"><code>mode</code></td>
+              <td><span class="spec-badge opt">Optional</span></td>
+              <td><code>schedule</code></td>
+              <td><code>schedule</code> maintains the tracking issue on a cron; <code>pull_request</code> comments on the pull request instead.</td>
             </tr>
             <tr>
               <td class="spec-name"><code>github-token</code></td>

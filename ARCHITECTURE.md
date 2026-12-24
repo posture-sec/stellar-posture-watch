@@ -206,6 +206,16 @@ and the renderer refused, so there is no `issue-body.md` for the syncer to be po
 handoff is the thing under test, not the refusal inside either script, which is why it is a
 job on a runner and not a case in `ci / python`.
 
+The table above is keyed by failure. This one is keyed by the code a run ends on, for an
+operator who starts from a red step and needs to know which script said it.
+
+| Code | Produced by | What the run shows | Open next |
+|---|---|---|---|
+| `0` | Gauge with nothing open; the `Propagate` step ends the run | A green run. The tracking issue is rewritten only when its finding list moved. | Nothing. The tracking issue is the record. |
+| `1` | Gauge, with findings at or above `fail-on`; the `Propagate` step makes it a red run only with `break-build: true` or in `pull_request` mode | Green by default (D-05), with the findings in the tracking issue. Red when `break-build` is on. | The tracking issue and its Current findings table. |
+| `2` | `validate_inputs.py` for an unusable input; Gauge when it refuses the configuration; `render_report.py` when a report is inconsistent with the run | Red at the first step that refused, with nothing fetched or written and no issue touched. | The log line of that step; for Gauge's own refusal the `gauge-diagnostics-audit-exit-2` artifact; `docs/refusal-classes.md` for the message. |
+| `3` | Gauge when it cannot read the account (`render_report.py` then has no report to render); `sync_issue.py` when the issue API is unreachable or refused | Red, with the previous issue body left untouched. For `sync_issue.py` the `exit-code` output is still the audit's. | For Gauge, the `gauge-diagnostics-audit-exit-3` artifact; for `sync_issue.py`, the log of the write step. |
+
 ## 8. What is deliberately not here
 
 No detection logic, so no rule can be argued with here; take it to Gauge. No SARIF, no

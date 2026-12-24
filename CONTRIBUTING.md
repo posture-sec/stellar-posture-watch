@@ -66,22 +66,32 @@ says why in one line.
 ## Checks
 
 ```bash
+python3 scripts/check_action.py  # action.yml input bindings and pinned actions
 python3 -m unittest discover -s tests -t tests
 ruff check . && ruff format --check .
 mypy
 scripts/check_roadmap_touched.sh origin/main
 python3 scripts/roadmap_progress.py --check ROADMAP.md
+python3 scripts/sync_readme.py --check  # README metrics and badge data agree with the tree
 ```
+
+The first and last commands match the two gate steps a contributor cannot see from the
+workflow files alone: `ci.yml` runs `check_action.py` before the suite, and `roadmap-check.yml`
+runs `sync_readme.py --check` as its own step. Both fail a pull request, so they belong in the
+list a contributor runs before pushing. `tests/test_contributing_gates.py` extracts this block,
+reads every workflow `run:` command that invokes a script under `scripts/`, and fails when one
+is missing or when a workflow gains a new one.
 
 `ruff` and `mypy` are pinned in `requirements-dev.txt`, the file CI installs from, so a local
 run and a hosted run use the same two versions. `mypy` reads its target list from
 `pyproject.toml`. The suite runs on 3.11 and 3.12; if you add a syntax feature, check the
 floor as well as your own interpreter.
 
-If you change `action.yml`, run the two parsers that catch what a reviewer will not:
+If you change `action.yml`, run the standard-library checker for input bindings,
+shell expressions, pinned actions and composite step rules:
 
 ```bash
-python3 -c 'import yaml,sys; yaml.safe_load(open("action.yml")); print("parses")'
+python3 scripts/check_action.py
 ```
 
 and open the pull request, because `.github/workflows/self-check.yml` consumes the local
@@ -112,14 +122,16 @@ how the issue is found or updated, dispatch that workflow from `main` after your
 read the issue it touches: issue #6 is the one this schedule maintains today, and the two
 dispatches recorded in `ROADMAP.md` 3.1 are what a reading of it looks like.
 
-A manual dispatch of that workflow takes one input, `refresh_body`, and it exists for the case
+A manual dispatch of that workflow takes two inputs. `refresh_body` exists for the case
 this file runs into twice: a fix to the words in the body, on an issue whose posture has not
 moved. It maps to the action's `update-on-no-change`, so the body is rewritten and no comment is
 posted; both halves of that were read on 2026-11-04 in the two dispatches `ROADMAP.md` 3.8 records,
 one unticked leaving issue #6 alone and one ticked updating it with the state marker unchanged. A
 scheduled run cannot reach it: a `schedule` event resolves `inputs` to nothing and the step's
 fallback supplies the string false. Use the box once, read the issue afterwards, and say what
-moved.
+moved. `title` defaults to `Account posture watch` and keys both the workflow concurrency group
+and the tracking issue title, so a second policy file tracked by the same workflow does not wait
+on the first issue's audit; a scheduled run also falls back to that default.
 
 ## Changing what the issue looks like
 

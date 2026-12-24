@@ -91,9 +91,10 @@ now is the path into `main`: ruleset 26515104 refuses a direct push and requires
 request with those two green. It does not require a second reader, and with one maintainer it
 cannot: `ROADMAP.md` 2.7 states that limit rather than hiding it.
 
-**The renderer is only as strict as its tests.** 167 cases cover the refusals above, and the
-ones that matter for the wire were observed against a loopback server rather than asserted
-against a mock. A defect may still be waiting; a suite is not a proof.
+**The renderer is only as strict as its tests.** `tests/test_security_claims.py` is the index
+for the in-scope refusals above: its 29 cases map each bullet to the test ids and fixture that
+prove it, and the ones that matter for the wire were observed against a loopback server rather
+than asserted against a mock. A defect may still be waiting; a suite is not a proof.
 
 **Findings are Gauge's judgement.** Nothing here decides that a posture is bad. If Gauge's
 rules are wrong, this action will publish that error on a schedule, tidily, with a pinned sha
