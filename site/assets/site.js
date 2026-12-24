@@ -13,7 +13,7 @@
 
   const updateWorkflow = () => {
     const schedule = scheduleSelect.value;
-    const ref = gaugeRefInput?.value.trim() || "e6f47b2c019a3d4e5f6a7b8c9d0e1f2a3b4c5d6e";
+    const ref = gaugeRefInput?.value.trim() || "da656733fff839d5cf20f795460f4365a7254257";
     const config = configInput?.value.trim() || ".posture/gauge.toml";
     const breakBuild = breakBuildSelect?.value || "false";
 
