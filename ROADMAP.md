@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-24T10:52Z (routine dependency bump: mypy 2.4.0 to 2.4.1)
+Last updated: 2026-12-24T11:30Z (bind NUMBER in action write step to fix self-check)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1380,6 +1380,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-24T11:30Z | Bind `NUMBER` in the action write step to the tracking-issue number from the find step. The unset variable failed `self-check / action` under `set -u`. No task changes. | none ticked |
 | 2026-12-24T10:52Z | Merged dependabot PR #258: routine dependency bump, merged after the roadmap gate asked for this row. Update the README dev-tool claim and the CI matrix pin test to mypy 2.4.1. No task changes and no behaviour change. | none ticked |
 | 2026-12-24T10:48Z | Merged dependabot PR #259: routine dependency bump, merged after the roadmap gate asked for this row. Update the README dev-tool claim and the CI matrix pin test to ruff 0.17.7. No task changes and no behaviour change. | none ticked |
 | 2026-12-24T10:45Z | Merged dependabot PR #299: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; actions/upload-pages-artifact moves from 5.0.0 to 5.0.1. | none ticked |
