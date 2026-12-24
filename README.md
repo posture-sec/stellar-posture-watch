@@ -235,7 +235,7 @@ python3 scripts/roadmap_progress.py --check ROADMAP.md
 Those are the commands. The suite passes its 1380 cases: `ci / python` passed on `main` at
 `91e79a6` (2026-12-18) with 1015, before the case that holds this number was added, and the
 number is derived by `scripts/sync_readme.py` rather than typed. The local re-run on 2026-11-04
-was on both Python 3.12.3 and 3.11.16, and `ruff` 0.17.6 and `mypy` 2.4.0 (clean on the fourteen
+was on both Python 3.12.3 and 3.11.16, and `ruff` 0.17.7 and `mypy` 2.4.0 (clean on the fourteen
 typed files) come from a pinned tool venv whose own interpreter is 3.14.0. That is what
 `ROADMAP.md` claims and nothing more. `.github/workflows/ci.yml` runs them on 3.11 on
 every pull request and every push to `main`, `.github/workflows/roadmap-check.yml` is the
