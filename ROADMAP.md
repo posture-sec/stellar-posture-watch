@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-24T10:38Z (routine dependency bump: github/codeql-action/upload-sarif 4.39.4 to 4.39.6)
+Last updated: 2026-12-24T10:42Z (routine dependency bump: osv-scanner-action 2.7.0 to 2.7.1)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1380,6 +1380,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-24T10:42Z | Merged dependabot PR #257: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the osv-scanner action moves from 2.7.0 to 2.7.1. | none ticked |
 | 2026-12-24T10:38Z | Merged dependabot PR #256: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned action version moves from 4.39.4 to 4.39.6. | none ticked |
 | 2026-12-23T09:53Z | Close #146, #147 and #149: add `tests/test_example_parity.py`, `tests/test_site_default_ref.py` and `tests/test_metrics_table_facts.py`; point the site Gauge default at the pinned commit; compute README rule and dependency counts; regenerate the progress table and README metrics. | 9.173, 9.174, 9.175 |
 | 2026-12-22T23:36Z | Close #148: add one-line reasons for `python3 scripts/check_action.py` and `python3 scripts/sync_readme.py --check` to the `CONTRIBUTING.md` checks block, and add `tests/test_contributing_gates.py` to compare the block against every workflow `run:` command that invokes a path under `scripts/`. Regenerate progress and README metrics. | 9.172 |
