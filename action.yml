@@ -267,6 +267,7 @@ runs:
         POSTURE_WATCH_TOKEN: ${{ inputs.github-token }}
         ISSUE_LABEL: ${{ inputs.issue-label }}
         TITLE: ${{ inputs.title }}
+        NUMBER: ${{ steps.find.outputs.issue-number }}
         DRY_RUN: ${{ inputs.dry-run }}
         UPDATE_ON_NO_CHANGE: ${{ inputs.update-on-no-change }}
         MODE: ${{ inputs.mode }}
