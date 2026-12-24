@@ -15,7 +15,7 @@ G4 are closed below, on the runs and on the reading of the body against the repo
 and 3.4 did not close it: one maintainer wrote both callers. Every claim here names the run or
 the file it was read from.
 
-Last updated: 2026-12-24T10:42Z (routine dependency bump: osv-scanner-action 2.7.0 to 2.7.1)
+Last updated: 2026-12-24T10:45Z (routine dependency bump: upload-pages-artifact 5.0.0 to 5.0.1)
 rather than three, because a contributor who picked up two of them learned no format at all. The
 organization's `ISSUE_CONTRACT.md` in `posture-sec/.github` defines PI-1: a marker line naming the
 repository, the roadmap row, the kind and the wave tier, then nine numbered sections in the order a
@@ -1380,6 +1380,7 @@ Original scope for **9.6** (completed below): The Scorecard gaps this repository
 
 | Date (UTC) | Change | Tasks |
 | --- | --- | --- |
+| 2026-12-24T10:45Z | Merged dependabot PR #299: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; actions/upload-pages-artifact moves from 5.0.0 to 5.0.1. | none ticked |
 | 2026-12-24T10:42Z | Merged dependabot PR #257: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the osv-scanner action moves from 2.7.0 to 2.7.1. | none ticked |
 | 2026-12-24T10:38Z | Merged dependabot PR #256: routine dependency bump, merged after the roadmap gate asked for this row. No task changes and no behaviour change; the pinned action version moves from 4.39.4 to 4.39.6. | none ticked |
 | 2026-12-23T09:53Z | Close #146, #147 and #149: add `tests/test_example_parity.py`, `tests/test_site_default_ref.py` and `tests/test_metrics_table_facts.py`; point the site Gauge default at the pinned commit; compute README rule and dependency counts; regenerate the progress table and README metrics. | 9.173, 9.174, 9.175 |
