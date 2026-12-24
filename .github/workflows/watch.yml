@@ -46,6 +46,13 @@ on:
   # produced on purpose the day the workflow merges rather than four days later.
   workflow_dispatch:
     inputs:
+      title:
+        type: string
+        default: Account posture watch
+        description: >-
+          Title of the tracking issue this run maintains. The concurrency group is keyed by the
+          repository and this title, so two issues tracked by the same workflow do not block
+          each other. A scheduled run has no `inputs` context and falls back to the default.
       refresh_body:
         type: boolean
         default: false
@@ -57,7 +64,7 @@ on:
           header date its usual meaning, which is why the default is off.
 
 concurrency:
-  group: account-posture-watch
+  group: account-posture-watch-${{ inputs.title || 'Account posture watch' }}
   cancel-in-progress: false
 
 jobs:
@@ -93,7 +100,7 @@ jobs:
           fail-on: warn
           break-build: "false"
           issue-label: account-posture
-          title: Account posture watch
+          title: ${{ inputs.title || 'Account posture watch' }}
           # A scheduled run has no `inputs` context, so the fallback is what keeps the Tuesday
           # clock on the path that leaves an unchanged issue alone. Only a dispatch with
           # `refresh_body` ticked reaches the flag, and it rewrites the body without a comment.
@@ -157,7 +164,7 @@ jobs:
         env:
           POSTURE_WATCH_TOKEN: ${{ github.token }}
           ISSUE_LABEL: account-posture
-          TITLE: Account posture watch
+          TITLE: ${{ inputs.title || 'Account posture watch' }}
           NUMBER: ${{ needs.audit.outputs.issue-number }}
           UPDATE_ON_NO_CHANGE: ${{ inputs.refresh_body || 'false' }}
         run: |
