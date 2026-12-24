@@ -55,10 +55,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository policy
-        uses: actions/checkout@v4
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
       - name: Run Stellar Posture Watch
-        uses: posture-sec/stellar-posture-watch@main
+        # Replace the placeholder below with the full 40-character commit sha of
+        # https://github.com/posture-sec/stellar-posture-watch that you read before using.
+        # Do not copy the placeholder: it matches no commit, so this step fails until you do.
+        uses: posture-sec/stellar-posture-watch@0000000000000000000000000000000000000000
         with:
           gauge-ref: "${ref}"
           config: "${config}"

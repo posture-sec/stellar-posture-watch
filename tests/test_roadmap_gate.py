@@ -269,6 +269,7 @@ class TouchedGate(Scratch):
                 count=1,
                 flags=re.MULTILINE,
             )
+        text += "\n| 2026-11-03 | Tick 0.2 | 0.2 |\n"
         path.write_text(text, encoding="utf-8")
 
     def commit(self, message: str) -> None:

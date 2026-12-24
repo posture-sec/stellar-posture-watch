@@ -6,6 +6,11 @@ Inspects the repository's test suite, rules, and status, and writes:
 2. Marked block between `<!-- METRICS:START -->` and `<!-- METRICS:END -->` in `README.md`.
 
 With `--check`, exits 1 if any target is stale without modifying files.
+
+A README that has lost either metrics marker is not clean and is not repaired: the script cannot
+know where the table belonged. In both modes it names each missing marker on stderr, exits 1 and
+writes nothing, neither the README nor the badge files. Restore the marker by hand and run the
+script again.
 """
 
 from __future__ import annotations
@@ -53,7 +58,22 @@ def build_badge_json(label: str, message: str, color: str) -> dict[str, object]:
     }
 
 
+def missing_markers(content: str) -> list[str]:
+    """The metrics markers `content` does not contain, START first."""
+    return [marker for marker in (METRICS_START, METRICS_END) if marker not in content]
+
+
 def sync(*, check: bool = False) -> bool:
+    if README_PATH.exists():
+        missing = missing_markers(README_PATH.read_text(encoding="utf-8"))
+        if missing:
+            print(
+                f"sync_readme: README.md is missing {', '.join(missing)}; nothing was written. "
+                "Restore the marker by hand, then run: python3 scripts/sync_readme.py",
+                file=sys.stderr,
+            )
+            return False
+
     test_count = count_tests()
     DATA_DIR.mkdir(parents=True, exist_ok=True)
 
@@ -84,15 +104,14 @@ def sync(*, check: bool = False) -> bool:
     # Check/write README.md
     if README_PATH.exists():
         content = README_PATH.read_text(encoding="utf-8")
-        if METRICS_START in content and METRICS_END in content:
-            before, rest = content.split(METRICS_START, 1)
-            _, after = rest.split(METRICS_END, 1)
-            new_table = generate_metrics_table(test_count)
-            updated = f"{before}{new_table}{after}"
-            if updated != content:
-                stale = True
-                if not check:
-                    README_PATH.write_text(updated, encoding="utf-8")
+        before, rest = content.split(METRICS_START, 1)
+        _, after = rest.split(METRICS_END, 1)
+        new_table = generate_metrics_table(test_count)
+        updated = f"{before}{new_table}{after}"
+        if updated != content:
+            stale = True
+            if not check:
+                README_PATH.write_text(updated, encoding="utf-8")
 
     if check and stale:
         print(

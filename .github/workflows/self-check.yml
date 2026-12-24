@@ -85,6 +85,7 @@ jobs:
         continue-on-error: true
         with:
           gauge-ref: da656733fff839d5cf20f795460f4365a7254257
+          # Held to PROBE_POLICY by tests/test_workflows_probe_fixture.py.
           config: tests/fixtures/policy-unreachable-endpoint.toml
           fail-on: warn
           dry-run: true
