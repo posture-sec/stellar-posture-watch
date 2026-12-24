@@ -49,7 +49,7 @@ class SyncReadmeMarkers(unittest.TestCase):
             self.addCleanup(patcher.stop)
 
     def table(self) -> str:
-        return sync_readme.generate_metrics_table(COUNT)
+        return sync_readme.generate_metrics_table(COUNT, 0, 0)
 
     def write_readme(self, text: str) -> None:
         self.readme.write_text(text, encoding="utf-8", newline="")
