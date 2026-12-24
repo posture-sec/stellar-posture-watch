@@ -11,9 +11,9 @@ The organization's pitch is that Stellar accounts carry public configuration tha
 ## 2. Application positioning for Wave 11
 
 The repository's credentials as of 2026-11-09:
-- **Test coverage:** 185 unit and integration tests passing (`pytest` clean across action inputs, issue synchronization, report rendering, and roadmap gates).
+- **Test coverage:** 1380 test cases in a `unittest` suite, run with `python3 -m unittest discover -s tests -t tests`. The number is the one in `site/data/badge-tests.json`, which `scripts/sync_readme.py` derives from the suite. The cases cover action inputs, issue synchronization, report rendering, and roadmap gates, and the hosted runs of that command are the `ci / python` jobs on CPython 3.11 and 3.12.
 - **Public documentation:** Live documentation site active at `https://posture-sec.github.io/stellar-posture-watch/`, dynamic README metrics in place with Shields.io endpoints.
-- **Security hygiene:** OpenSSF Scorecard aggregate 7.4 live on `main`.
+- **Security hygiene:** OpenSSF Scorecard on `main`, three readings and where each came from. **5.2** over 18 checks, job 126460914087 at `8a308ac` (2026-11-04), is the first and is in `README.md`. 7.4 over 18 checks was read as of 2026-11-09, and no job id or commit was recorded for it. 6.9 over 18 checks, job 155684980782 at `91e79a6` (2026-12-19), is the latest and is in `ROADMAP.md`.
 - **Ecosystem integration:** Operational composite GitHub Action `action.yml` actively consumed by sibling repository `posture-sec/stellar-account-fixtures` (`.github/workflows/posture-watch.yml`) to monitor testnet multi-sig posture on a schedule.
 - **Operational automation:** Proven automated drift reporting by running Gauge checks in CI, rendering Markdown issue reports, and maintaining idempotent tracking issues via state markers (tested on real Horizon testnet runs).
 
@@ -49,7 +49,9 @@ list. They are the parts a maintainer has to own, because each is a decision dre
 - [x] G2: `main` protected, profile filled in, and the org profile row (`posture-sec/.github`).
   Closed 2026-11-04: ruleset 26515104 was observed refusing a direct push to `main`, the four
   profile fields read back from the API, and the row landed in `posture-sec/.github` as `06d2db5`.
-  Scorecard run on `main` reads **7.4** over 18 checks as of 2026-11-09 with badge live in README.
+  Scorecard on `main` read **7.4** over 18 checks as of 2026-11-09, a reading with no job id or
+  commit recorded, so it is dated and not traceable to a run. The traceable readings are in the
+  hygiene bullet of section 2. The badge is live in README.
   Documentation site is live at `https://posture-sec.github.io/stellar-posture-watch/`.
 - [x] G3: the action has run end to end on a runner and produced or updated an issue. Closed
   2026-11-04: `watch / audit` opened issue #6 (job 126475427542) and a second dispatch found and

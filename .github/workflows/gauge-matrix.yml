@@ -1,0 +1,79 @@
+# Run a candidate Gauge commit beside the pinned one before the pin is bumped. Manual only,
+# dry run on both legs, and no permission to write anything.
+name: gauge-matrix
+
+on:
+  workflow_dispatch:
+    inputs:
+      candidate:
+        description: Full lowercase 40-hex Gauge commit sha to compare with the pinned one.
+        type: string
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: gauge-matrix / ${{ matrix.leg }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - leg: pinned
+            gauge-ref: da656733fff839d5cf20f795460f4365a7254257
+          - leg: candidate
+            gauge-ref: ${{ inputs.candidate }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Require a full lowercase sha
+        env:
+          CANDIDATE: ${{ inputs.candidate }}
+        run: |
+          [[ "$CANDIDATE" =~ ^[0-9a-f]{40}$ ]] || { echo "candidate is not a 40-hex sha" >&2; exit 2; }
+
+      - name: Audit the example policy
+        id: gauge
+        uses: ./
+        continue-on-error: true
+        with:
+          gauge-ref: ${{ matrix.gauge-ref }}
+          config: example/gauge.toml
+          fail-on: warn
+          dry-run: "true"
+
+      - name: Record the exit code
+        env:
+          GAUGE_EXIT: ${{ steps.gauge.outputs.exit-code }}
+        run: printf '%s' "$GAUGE_EXIT" > "$RUNNER_TEMP/exit-code-${{ matrix.leg }}"
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: exit-code-${{ matrix.leg }}
+          path: ${{ runner.temp }}/exit-code-${{ matrix.leg }}
+          retention-days: 7
+
+  compare:
+    name: gauge-matrix / compare
+    needs: audit
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: exit-code-*
+          path: ${{ runner.temp }}/codes
+          merge-multiple: true
+
+      - name: Compare the two exit codes
+        run: |
+          pinned="$(cat "$RUNNER_TEMP/codes/exit-code-pinned" 2>/dev/null || true)"
+          candidate="$(cat "$RUNNER_TEMP/codes/exit-code-candidate" 2>/dev/null || true)"
+          echo "pinned exit-code=${pinned:-none} candidate exit-code=${candidate:-none}"
+          [ -n "$pinned" ] && [ -n "$candidate" ]

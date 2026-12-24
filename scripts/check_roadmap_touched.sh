@@ -43,4 +43,13 @@ if [ "${old_line}" = "${new_line}" ]; then
   exit 1
 fi
 
+# A change to a task checkbox is a claim that work moved. The changelog in section 8 is
+# the dated account of what moved; a bumped timestamp alone does not say what happened.
+roadmap_diff="$(git diff --unified=0 "${base}...HEAD" -- ROADMAP.md)"
+if printf '%s\n' "${roadmap_diff}" | grep -Eq '^[+-][[:space:]]*- \[[ x~]\] \*\*[0-9]+\.[0-9]+\*\*' \
+  && ! printf '%s\n' "${roadmap_diff}" | grep -Eq '^\+[[:space:]]*\|[[:space:]]*20[0-9][0-9]-[0-9][0-9]-[0-9][0-9]'; then
+  echo "check_roadmap_touched: ROADMAP.md changes a task checkbox but adds no changelog row starting '| YYYY-MM-DD |'." >&2
+  exit 1
+fi
+
 echo "check_roadmap_touched: ${new_line}"
